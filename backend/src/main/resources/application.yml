@@ -1,0 +1,46 @@
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/ticketing}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:5}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+  jackson:
+    default-property-inclusion: always
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  jwt:
+    # Must be at least 32 bytes. Override in every deployed environment.
+    secret: ${APP_JWT_SECRET:local-dev-secret-change-me-local-dev-secret}
+    ttl-hours: 12
+  cors:
+    # Only needed when the frontend is served from a different origin than the API.
+    allowed-origins: ${APP_CORS_ORIGINS:http://localhost:5173}
+  sla:
+    # Target response time per priority, in minutes.
+    target-minutes:
+      URGENT: 60
+      HIGH: 240
+      MEDIUM: 480
+      LOW: 1440
+    # A running ticket this close to its target shows up as "at risk".
+    warning-minutes: 30
+  lifecycle:
+    reopen-window-days: 7
+  seed:
+    enabled: ${APP_SEED:true}

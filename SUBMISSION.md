@@ -3,7 +3,7 @@
 ## Links
 
 - **GitHub repository:** https://github.com/dshristi2525/busy-project
-- **Live application:** <deployed URL>
+- **Live application:** https://busy-project.onrender.com
 
 ## Notes for the reviewer
 
@@ -41,7 +41,7 @@ All demo accounts use the password **`Demo1234!`**
 | Frontend | React 18 + TypeScript, Vite, React Router, Recharts | Small, familiar SPA stack. The UI holds no business rules and only renders server decisions |
 | Backend | Java 21, Spring Boot 3.3 (Web, Security with JWT resource server, Data JPA, Validation), Flyway | Spring Security and JPA cover auth and transactions. Rules live in plain classes (`TicketLifecycle`, `TicketPermissions`) |
 | Database | PostgreSQL (embedded Postgres binary for tests and local dev) | Triggers and CHECK constraints enforce append-only history and SLA clock invariants. Tests run on real Postgres |
-| Hosting | Render free web service (Docker), Supabase free Postgres | One container serves API + SPA (same origin, no CORS). Free tiers only |
+| Hosting | Render free web service (Docker), Render free PostgreSQL | One container serves API + SPA (same origin, no CORS). Free tiers only |
 
 ## Goal checklist
 

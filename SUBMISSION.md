@@ -60,22 +60,20 @@ All demo accounts use the password **`Demo1234!`**
 
 ## How much time did you actually spend?
 
-<!-- Fill in honestly. -->
+About **12.5 hours** total (broken down in [`docs/plan.md`](docs/plan.md)): ~1h on portable JDK 21/Maven tooling, ~4h on database schema, domain rules, and PostgreSQL integration tests, ~1.5h on the historical `DemoDataSeeder`, ~2.5h on the React frontend, ~1h on Render Docker + PostgreSQL deployment, and ~2.5h on documentation and verification.
 
 ## What would you do next, with another 12 hours?
 
-<!-- Suggested starting points; rewrite in your own words and priorities. -->
 - Real email intake and outbound replies (the `addReply(CUSTOMER)` path is already the hook).
-- A trigram index for search, streamed CSV export, and cached dashboard aggregates (see `schema.md`, 100x section).
-- Run the app with a non-owner DB role so the append-only triggers can't be disabled by the app's credentials.
-- Frontend tests for the queue and ticket page. Code-split the chart library.
+- Add a `pg_trgm` GIN index for ticket search, stream CSV exports instead of loading up to 10k rows in memory, and cache dashboard aggregates briefly (see [`docs/schema.md`](docs/schema.md), 100x section).
+- Run the application with a non-owner database role so the append-only triggers on `replies` and `ticket_events` cannot be disabled by the app's own credentials.
+- Add frontend component/E2E tests for the queue and ticket pages, and code-split Recharts out of the initial bundle.
 - Stretch: automatic routing by category, and canned responses.
 
 ## What are you least happy with in this codebase, and why?
 
-<!-- Write this in your own words. Candidates to consider: -->
-<!-- - Wall-clock SLA (no business hours): "4h target" counts nights and weekends. -->
-<!-- - Acknowledging an at-risk alert also silences the later breach in the same cycle. -->
-<!-- - Text search is LIKE '%term%' and will not scale (see schema.md). -->
-<!-- - TicketPage.tsx is large; its panels could be split into separate files. -->
-<!-- - JWT in localStorage is readable by any XSS; an httpOnly cookie would be safer. -->
+- **Wall-clock SLA instead of business hours:** A 4h target counts nights and weekends because there is no business-hours calendar.
+- **At-risk acknowledgement silences the later breach in the same cycle:** Because acknowledgements are keyed only by `(ticket_id, sla_cycle)`, acknowledging a ticket 20 minutes before breach also clears the alert once it actually breaches unless reopened.
+- **Substring search (`LIKE '%term%'`) won't scale:** It works cleanly at ~100 tickets, but without a `pg_trgm` index or `tsvector` it becomes a sequential scan at 10k–1M rows.
+- **`TicketPage.tsx` size and bundle weight:** `TicketPage.tsx` bundles several sub-panels (details, SLA, collaborators, replies, timeline) in one file, and Recharts is not yet code-split.
+- **JWT stored in `localStorage`:** Moving the token into an `HttpOnly`, `SameSite=Lax` cookie would protect against XSS token theft (easy to change now that SPA and API share the same origin in production).

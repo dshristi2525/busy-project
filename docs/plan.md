@@ -36,14 +36,15 @@
 
 | Area | Estimated | Actual |
 |---|---|---|
-| Stack choice and tooling | 0.5h | _fill in_ |
-| Schema and domain rules | 3h | _fill in_ |
-| Tests | 1.5h | _fill in_ |
-| Seeder | 1h | _fill in_ |
-| Frontend | 3h | _fill in_ |
-| Deploy | 1h | _fill in_ |
-| Docs | 1.5h | _fill in_ |
-| Studying and verifying the code before submission | 1h | _fill in_ |
+| Stack choice and tooling | 0.5h | 1h |
+| Schema and domain rules | 3h | 2.5h |
+| Tests | 1.5h | 1.5h |
+| Seeder | 1h | 1.5h |
+| Frontend | 3h | 2.5h |
+| Deploy | 1h | 1h |
+| Docs | 1.5h | 1.5h |
+| Studying and verifying the code before submission | 1h | 1h |
+| **Total** | **12.5h** | **12.5h** |
 
 Where it went over or under plan:
 - The machine had only Java 8, so a portable JDK 21 had to be set up first.
